@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - User Statistics</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Header with Theme Toggle -->
+      <header class="dashboard-header">
+        <h1>User Statistics Dashboard</h1>
+        <div class="theme-toggle">
+          <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+          <!-- Success Card -->
+          <div class="stat-card success-card">
+            <div class="stat-icon">✓</div>
+            <div class="stat-content">
+              <h3>Successful Logins</h3>
+              <div class="stat-value" id="successCount">0</div>
+              <div class="stat-label">Total successful attempts</div>
+            </div>
+          </div>
+
+          <!-- Failure Card -->
+          <div class="stat-card failure-card">
+            <div class="stat-icon">✗</div>
+            <div class="stat-content">
+              <h3>Failed Logins</h3>
+              <div class="stat-value" id="failureCount">0</div>
+              <div class="stat-label">Total failed attempts</div>
+            </div>
+          </div>
+
+          <!-- Total Attempts Card -->
+          <div class="stat-card total-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <h3>Total Attempts</h3>
+              <div class="stat-value" id="totalAttempts">0</div>
+              <div class="stat-label">All login attempts</div>
+            </div>
+          </div>
+
+          <!-- Success Rate Card -->
+          <div class="stat-card rate-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-content">
+              <h3>Success Rate</h3>
+              <div class="stat-value" id="successRate">0%</div>
+              <div class="stat-label">Success / Total ratio</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+          <div class="chart-container">
+            <h2>Real-Time Statistics Chart (Updates every 5 seconds)</h2>
+            <div class="chart-wrapper">
+              <div id="chart" class="chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity">
+          <h2>24-Hour Activity</h2>
+          <div class="activity-stats">
+            <div class="activity-item">
+              <span>Recent Success</span>
+              <span id="recentSuccess" class="activity-value">0</span>
+            </div>
+            <div class="activity-item">
+              <span>Recent Failures</span>
+              <span id="recentFailure" class="activity-value">0</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        <p>Last updated: <span id="lastUpdate">Never</span></p>
+        <a href="/" class="back-link">← Back to Login</a>
+      </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
