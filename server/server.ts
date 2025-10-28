@@ -1,18 +1,27 @@
 import type { Request, Response } from "express";
 import express from "express";
-import path from "node:path";
+import cors from "cors";
+import "dotenv/config";
+
+// Load environment variables
+const PORT = Number.parseInt(process.env.PORT || "5000", 10);
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 const app = express();
-const PORT = 3000;
 
 // Middleware
-app.use(express.static("public"));
+app.use(
+  cors({
+    origin: CLIENT_URL,
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.get("/", (_req: Request, res: Response) => {
-  res.sendFile(path.join(import.meta.dir, "public", "index.html"));
+  res.json({ message: "Backend API server is running" });
 });
 
 app.post("/api/login", (req: Request, res: Response) => {
@@ -42,5 +51,5 @@ app.get("/api/health", (_req: Request, res: Response) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Backend server running on http://localhost:${PORT}`);
 });

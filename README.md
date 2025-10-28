@@ -1,6 +1,6 @@
 # Responsive Login Page
 
-A modern, responsive login page built with HTML, CSS, and a Node.js/Express backend using Bun runtime.
+A modern, responsive login page built with HTML, CSS, and a Node.js/Express backend using Bun runtime, featuring a clean client-server architecture.
 
 ## Features
 
@@ -9,19 +9,28 @@ A modern, responsive login page built with HTML, CSS, and a Node.js/Express back
 - **Backend Validation**: Express.js backend with API endpoints for authentication
 - **Form Handling**: Client-side validation and error handling with user feedback
 - **Session Management**: Support for "Remember Me" functionality using localStorage
-- **Type Safety**: Full TypeScript support for the backend
+- **Type Safety**: Full TypeScript support for both frontend and backend
+- **CORS Support**: Properly configured CORS for client-server communication
+- **Environment Variables**: Configurable ports and URLs using dotenv
 
 ## Project Structure
 
 ```
-├── server.ts              # Express backend with login API
-├── public/
-│   ├── index.html        # Login page HTML
-│   ├── styles.css        # Responsive CSS styles
-│   └── script.js         # Client-side form handler
-├── package.json          # Project dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-└── biome.json            # Biome linter configuration
+├── client/                    # Frontend application
+│   ├── server.ts             # Express server for serving frontend
+│   ├── index.html            # Login page HTML
+│   ├── css/
+│   │   └── styles.css        # Responsive CSS styles
+│   └── js/
+│       └── script.js         # Client-side form handler
+├── server/                    # Backend API server
+│   └── server.ts             # Express API server
+├── package.json              # Root package.json with scripts
+├── tsconfig.json             # TypeScript configuration
+├── biome.json                # Biome linter configuration
+├── .env                      # Environment variables (local development)
+├── .env.example              # Example environment variables
+└── README.md                 # This file
 ```
 
 ## Installation
@@ -31,32 +40,76 @@ A modern, responsive login page built with HTML, CSS, and a Node.js/Express back
 bun install
 ```
 
-## Development
+## Configuration
+
+Create a `.env` file in the root directory or copy from `.env.example`:
 
 ```bash
-# Start development server with hot reload
+cp .env.example .env
+```
+
+Edit `.env` to set your desired ports and configuration:
+
+```env
+# Backend Server Configuration
+PORT=5000
+CLIENT_URL=http://localhost:3000
+
+# Frontend Client Configuration
+CLIENT_PORT=3000
+
+# Session Configuration
+SESSION_SECRET=your-secret-key-here-change-in-production
+```
+
+## Development
+
+Start both frontend (port 3000) and backend (port 5000) servers concurrently:
+
+```bash
+# Start development servers with hot reload
 bun run dev
 ```
 
-The server will start at `http://localhost:3000`
+Or run them individually:
+
+```bash
+# Terminal 1 - Start backend server
+bun run server:dev
+
+# Terminal 2 - Start frontend server
+bun run client:dev
+```
+
+Access the application at `http://localhost:3000`
 
 ## Production
 
 ```bash
-# Start production server
+# Start production servers
 bun run start
+```
+
+Or run them individually:
+
+```bash
+# Terminal 1 - Start backend server
+bun run server:start
+
+# Terminal 2 - Start frontend server
+bun run client:start
 ```
 
 ## Quality Assurance
 
 ```bash
-# Run linting
+# Run linting checks
 bun run lint
 
 # Run type checking
 bun run typecheck
 
-# Format code
+# Format code automatically
 bun run format
 ```
 
@@ -92,7 +145,7 @@ Authenticates user credentials.
 ```
 
 ### GET /api/health
-Health check endpoint.
+Health check endpoint for the backend.
 
 **Response:**
 ```json
@@ -100,6 +153,14 @@ Health check endpoint.
   "status": "ok"
 }
 ```
+
+## CORS Configuration
+
+CORS is configured to allow requests from the client URL specified in the `CLIENT_URL` environment variable. By default:
+- Client: `http://localhost:3000`
+- Server: `http://localhost:5000`
+
+The backend accepts credentials and allows cross-origin requests from the configured client URL.
 
 ## Test Credentials
 
@@ -115,6 +176,8 @@ For development/testing:
 - **Language**: TypeScript
 - **Linting**: Biome
 - **Build Tool**: Bun
+- **Concurrency**: Concurrently (for running multiple servers)
+- **CORS**: cors package
 
 ## Browser Support
 
@@ -134,3 +197,5 @@ This is a demonstration project. In production:
 6. Use environment variables for configuration
 7. Implement rate limiting
 8. Add proper error logging
+9. Separate API and client routing
+10. Use a proper database instead of hardcoded credentials
