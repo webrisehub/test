@@ -3,40 +3,124 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Login Page</title>
+    <title>AI Content Moderation Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="container">
-      <div class="login-box">
-        <h1>Login</h1>
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required />
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter your password" required />
-          </div>
-
-          <div class="form-group checkbox">
-            <input type="checkbox" id="remember" name="remember" />
-            <label for="remember">Remember me</label>
-          </div>
-
-          <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <div class="form-footer">
-          <a href="#forgot">Forgot Password?</a>
-          <a href="#signup">Sign Up</a>
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>🛡️ Content Moderation Dashboard</h1>
+          <p>Real-time AI-powered comment moderation system</p>
         </div>
+      </header>
+
+      <!-- Main Grid Layout -->
+      <div class="dashboard-grid">
+        <!-- Left Panel: Comment Input -->
+        <section class="panel comment-panel">
+          <h2>📝 Post Comment</h2>
+          <form id="commentForm" class="comment-form">
+            <div class="form-group">
+              <label for="commentInput">Your Comment:</label>
+              <textarea
+                id="commentInput"
+                name="comment"
+                placeholder="Write your comment here... (max 1000 characters)"
+                maxlength="1000"
+                required
+              ></textarea>
+              <div class="char-count">
+                <span id="charCount">0</span>/1000 characters
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Post Comment</button>
+          </form>
+          <div id="submitMessage" class="message"></div>
+        </section>
+
+        <!-- Middle Panel: Statistics -->
+        <section class="panel stats-panel">
+          <h2>📊 Statistics</h2>
+          <div class="stats-container">
+            <div class="stat-card">
+              <div class="stat-label">Total Comments</div>
+              <div class="stat-value" id="totalComments">0</div>
+            </div>
+            <div class="stat-card flagged">
+              <div class="stat-label">Flagged Comments</div>
+              <div class="stat-value" id="flaggedComments">0</div>
+            </div>
+            <div class="stat-card approved">
+              <div class="stat-label">Approved Comments</div>
+              <div class="stat-value" id="approvedComments">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Flag Rate</div>
+              <div class="stat-value" id="flagRate">0%</div>
+            </div>
+          </div>
+          <button class="btn-secondary" id="refreshStats">🔄 Refresh Stats</button>
+        </section>
       </div>
 
-      <div id="message" class="message"></div>
+      <!-- Full Width: Moderation Log -->
+      <section class="panel moderation-log-panel">
+        <h2>📋 Moderation Log</h2>
+        <div class="filter-controls">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+          >
+            All Comments
+          </button>
+          <button class="filter-btn" data-filter="flagged">
+            🚩 Flagged Only
+          </button>
+          <button class="filter-btn" data-filter="approved">
+            ✅ Approved Only
+          </button>
+        </div>
+        <div id="moderationLog" class="moderation-log">
+          <div class="empty-state">No comments yet. Be the first to post!</div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          🤖 Powered by lightweight AI content moderation • No external APIs used
+        </p>
+        <p>Status: <span id="serverStatus">Checking...</span></p>
+      </footer>
     </div>
+
+    <!-- Moderation Log Item Template (hidden) -->
+    <template id="logItemTemplate">
+      <div class="log-item" data-id="">
+        <div class="log-item-header">
+          <div class="log-item-meta">
+            <span class="log-item-id"></span>
+            <span class="log-item-time"></span>
+          </div>
+          <div class="log-item-actions">
+            <button class="btn-toggle-flag" title="Toggle flag status">
+              🚩 Flag
+            </button>
+            <button class="btn-delete" title="Delete comment">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+        <div class="log-item-content">
+          <p class="log-item-text"></p>
+        </div>
+        <div class="log-item-status">
+          <span class="status-badge"></span>
+        </div>
+      </div>
+    </template>
 
     <script src="script.js"></script>
   </body>
