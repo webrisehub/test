@@ -1,6 +1,6 @@
 # Responsive Login Page
 
-A modern, responsive login page built with HTML, CSS, and a Node.js/Express backend using Bun runtime.
+A modern, responsive login page built with HTML, CSS, and a Node.js/Express backend.
 
 ## Features
 
@@ -27,15 +27,15 @@ A modern, responsive login page built with HTML, CSS, and a Node.js/Express back
 ## Installation
 
 ```bash
-# Install dependencies (requires Bun)
-bun install
+# Install dependencies
+npm install
 ```
 
 ## Development
 
 ```bash
-# Start development server with hot reload
-bun run dev
+# Start development server
+npm run dev
 ```
 
 The server will start at `http://localhost:3000`
@@ -44,20 +44,20 @@ The server will start at `http://localhost:3000`
 
 ```bash
 # Start production server
-bun run start
+npm start
 ```
 
 ## Quality Assurance
 
 ```bash
 # Run linting
-bun run lint
+npm run lint
 
 # Run type checking
-bun run typecheck
+npm run typecheck
 
 # Format code
-bun run format
+npm run format
 ```
 
 ## API Endpoints
@@ -111,10 +111,9 @@ For development/testing:
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
 - **Backend**: Node.js, Express.js
-- **Runtime**: Bun
 - **Language**: TypeScript
 - **Linting**: Biome
-- **Build Tool**: Bun
+- **Package Manager**: npm
 
 ## Browser Support
 

@@ -5,17 +5,17 @@
   "type": "module",
   "main": "server.ts",
   "scripts": {
-    "dev": "bun run --hot server.ts",
-    "start": "bun server.ts",
+    "dev": "node --loader ts-node/esm server.ts",
+    "start": "node --loader ts-node/esm server.ts",
     "lint": "biome lint .",
     "format": "biome format .",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.8.0",
-    "@types/bun": "latest",
     "@types/express": "^5.0.5",
     "@types/node": "^24.9.1",
+    "ts-node": "^10.9.0",
     "typescript": "^5.3.0"
   },
   "dependencies": {
