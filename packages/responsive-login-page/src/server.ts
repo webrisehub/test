@@ -1,18 +1,21 @@
 import type { Request, Response } from "express";
 import express from "express";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
 const PORT = 3000;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const packageRoot = path.resolve(__dirname, "..");
 
 // Middleware
-app.use(express.static("public"));
+app.use(express.static(path.join(packageRoot, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.get("/", (_req: Request, res: Response) => {
-  res.sendFile(path.join(import.meta.dir, "public", "index.html"));
+  res.sendFile(path.join(packageRoot, "public", "index.html"));
 });
 
 app.post("/api/login", (req: Request, res: Response) => {

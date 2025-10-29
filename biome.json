@@ -15,6 +15,6 @@
     "lineWidth": 100
   },
   "files": {
-    "ignore": ["node_modules", "dist", ".git"]
+    "ignore": ["node_modules", "dist", ".git", "packages/*/dist"]
   }
 }

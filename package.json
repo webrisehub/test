@@ -1,15 +1,20 @@
 {
-  "name": "responsive-login-page",
+  "name": "monorepo-root",
   "version": "1.0.0",
-  "description": "A responsive login page with Node.js backend",
+  "description": "Monorepo workspace containing multiple packages",
   "type": "module",
-  "main": "server.ts",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "bun run --hot server.ts",
-    "start": "bun server.ts",
+    "dev": "bun run --hot packages/responsive-login-page/src/server.ts",
+    "start": "bun packages/responsive-login-page/src/server.ts",
     "lint": "biome lint .",
     "format": "biome format .",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bunx tsc --noEmit",
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.8.0",

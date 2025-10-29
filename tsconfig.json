@@ -9,12 +9,17 @@
     "strict": true,
     "skipLibCheck": true,
     "declaration": true,
-    "outDir": "./dist",
     "rootDir": "./",
+    "baseUrl": "./",
+    "paths": {
+      "@responsive-login-page/*": ["packages/responsive-login-page/src/*"]
+    },
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "types": ["bun-types"]
+    "types": ["bun-types"],
+    "outDir": "./dist",
+    "noEmit": true
   },
-  "include": ["**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["packages/**/*.ts"],
+  "exclude": ["node_modules", "dist", "packages/*/dist"]
 }
