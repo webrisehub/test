@@ -3,40 +3,207 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Login Page</title>
+    <title>Content Moderation System</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="login-box">
-        <h1>Login</h1>
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required />
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <h1>🛡️ Content Moderation System</h1>
+        </div>
+        <div class="navbar-menu" id="navbarMenu">
+          <ul class="nav-links" id="navLinks">
+            <li id="navHome"><a href="#home" onclick="showPage('home')">Home</a></li>
+            <li id="navSubmit" style="display: none;"><a href="#submit" onclick="showPage('submit')">Submit Content</a></li>
+            <li id="navHistory" style="display: none;"><a href="#history" onclick="showPage('history')">My History</a></li>
+            <li id="navModerator" style="display: none;"><a href="#moderation" onclick="showPage('moderation')">Moderation Queue</a></li>
+            <li id="navAdmin" style="display: none;"><a href="#admin" onclick="showPage('admin')">Admin Panel</a></li>
+            <li id="navProfile" style="display: none;">
+              <button class="btn-secondary" onclick="showUserMenu()">👤 Profile</button>
+              <div class="dropdown" id="userMenu" style="display: none;">
+                <a href="#profile" onclick="showPage('profile'); hideUserMenu()">View Profile</a>
+                <a href="#" onclick="logout()">Logout</a>
+              </div>
+            </li>
+            <li id="navLogin"><a href="#login" onclick="showPage('login')" class="btn-primary">Login</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Home Page -->
+      <div id="homePage" class="page active">
+        <div class="hero">
+          <h2>Welcome to the Content Moderation System</h2>
+          <p>A secure, production-ready platform for AI-powered content moderation.</p>
+          <div class="features">
+            <div class="feature-card">
+              <h3>🔐 Secure</h3>
+              <p>Enterprise-grade security with encryption, rate limiting, and CSRF protection</p>
+            </div>
+            <div class="feature-card">
+              <h3>⚡ Fast</h3>
+              <p>Real-time content analysis with pattern-based toxicity scoring</p>
+            </div>
+            <div class="feature-card">
+              <h3>👥 Multi-User</h3>
+              <p>Role-based access control with Admin, Moderator, and User roles</p>
+            </div>
+            <div class="feature-card">
+              <h3>📊 Analytics</h3>
+              <p>Comprehensive logging and statistics for all moderation activities</p>
+            </div>
           </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter your password" required />
-          </div>
-
-          <div class="form-group checkbox">
-            <input type="checkbox" id="remember" name="remember" />
-            <label for="remember">Remember me</label>
-          </div>
-
-          <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <div class="form-footer">
-          <a href="#forgot">Forgot Password?</a>
-          <a href="#signup">Sign Up</a>
         </div>
       </div>
 
-      <div id="message" class="message"></div>
-    </div>
+      <!-- Login Page -->
+      <div id="loginPage" class="page">
+        <div class="auth-container">
+          <div class="auth-box">
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="email" placeholder="your@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" placeholder="••••••••" required />
+              </div>
+              <button type="submit" class="btn-primary btn-block">Login</button>
+            </form>
+            <p class="auth-footer">
+              Don't have an account? <a href="#register" onclick="showPage('register')">Register here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Page -->
+      <div id="registerPage" class="page">
+        <div class="auth-container">
+          <div class="auth-box">
+            <h2>Create Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" name="username" placeholder="username" required />
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" name="email" placeholder="your@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="password" placeholder="Min 8 chars, uppercase, number, special char" required />
+              </div>
+              <button type="submit" class="btn-primary btn-block">Register</button>
+            </form>
+            <p class="auth-footer">
+              Already have an account? <a href="#login" onclick="showPage('login')">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Content Page -->
+      <div id="submitPage" class="page">
+        <div class="card">
+          <h2>Submit Content for Moderation</h2>
+          <form id="submitForm" onsubmit="handleSubmitContent(event)">
+            <div class="form-group">
+              <label for="contentInput">Content</label>
+              <textarea id="contentInput" name="content" placeholder="Enter content to be moderated..." required rows="6"></textarea>
+              <small>Max 5000 characters</small>
+            </div>
+            <div class="form-group">
+              <label for="contextInput">Context (Optional)</label>
+              <input type="text" id="contextInput" name="context" placeholder="Provide context about the content..." />
+            </div>
+            <button type="submit" class="btn-primary">Analyze Content</button>
+          </form>
+          <div id="submitResult" class="message" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- History Page -->
+      <div id="historyPage" class="page">
+        <div class="card">
+          <h2>My Moderation History</h2>
+          <button class="btn-secondary" onclick="loadHistory()">Refresh</button>
+          <div id="historyList" class="list-container"></div>
+        </div>
+      </div>
+
+      <!-- Moderation Queue (Admin/Moderator) -->
+      <div id="moderationPage" class="page">
+        <div class="card">
+          <h2>Moderation Queue</h2>
+          <button class="btn-secondary" onclick="loadPendingModeration()">Refresh</button>
+          <div id="moderationList" class="list-container"></div>
+        </div>
+      </div>
+
+      <!-- Admin Panel -->
+      <div id="adminPage" class="page">
+        <div class="card">
+          <h2>Admin Panel</h2>
+          <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchAdminTab('stats')">Statistics</button>
+            <button class="tab-btn" onclick="switchAdminTab('users')">Users</button>
+            <button class="tab-btn" onclick="switchAdminTab('apikeys')">API Keys</button>
+          </div>
+
+          <!-- Stats Tab -->
+          <div id="statsTab" class="tab-content active">
+            <h3>Moderation Statistics</h3>
+            <button class="btn-secondary" onclick="loadModerationStats()">Refresh</button>
+            <div id="statsDisplay" class="stats-grid"></div>
+          </div>
+
+          <!-- Users Tab -->
+          <div id="usersTab" class="tab-content">
+            <h3>User Management</h3>
+            <button class="btn-secondary" onclick="loadAllUsers()">Refresh</button>
+            <div id="usersList" class="list-container"></div>
+          </div>
+
+          <!-- API Keys Tab -->
+          <div id="apikeysTab" class="tab-content">
+            <h3>API Keys</h3>
+            <form id="apiKeyForm" onsubmit="handleCreateApiKey(event)">
+              <div class="form-group">
+                <label for="apiKeyName">Key Name</label>
+                <input type="text" id="apiKeyName" name="name" placeholder="My API Key" required />
+              </div>
+              <button type="submit" class="btn-primary">Create API Key</button>
+            </form>
+            <div id="apiKeyResult" class="message" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile Page -->
+      <div id="profilePage" class="page">
+        <div class="card">
+          <h2>User Profile</h2>
+          <div id="profileDisplay" class="profile-info"></div>
+        </div>
+      </div>
+
+      <!-- Message Display -->
+      <div id="message" class="message-toast"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 Content Moderation System. Secure, Fast, and Reliable.</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>

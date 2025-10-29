@@ -1,7 +1,7 @@
 {
-  "name": "responsive-login-page",
-  "version": "1.0.0",
-  "description": "A responsive login page with Node.js backend",
+  "name": "ai-content-moderation",
+  "version": "2.0.0",
+  "description": "Secure, multi-user production-ready AI-powered content moderation platform",
   "type": "module",
   "main": "server.ts",
   "scripts": {
@@ -14,11 +14,23 @@
   "devDependencies": {
     "@biomejs/biome": "^1.8.0",
     "@types/bun": "latest",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
     "@types/express": "^5.0.5",
+    "@types/jsonwebtoken": "^9.0.8",
     "@types/node": "^24.9.1",
+    "@types/sqlite3": "^3.1.11",
+    "@types/uuid": "^9.0.8",
     "typescript": "^5.3.0"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.11.0",
+    "cookie-parser": "^1.4.6",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "joi": "^17.11.0",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
   }
 }
