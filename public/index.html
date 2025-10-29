@@ -3,39 +3,173 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Login Page</title>
+    <title>🎵 Music Mood Classifier - AI-Powered Audio Analysis</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="container">
-      <div class="login-box">
-        <h1>Login</h1>
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required />
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter your password" required />
-          </div>
-
-          <div class="form-group checkbox">
-            <input type="checkbox" id="remember" name="remember" />
-            <label for="remember">Remember me</label>
-          </div>
-
-          <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <div class="form-footer">
-          <a href="#forgot">Forgot Password?</a>
-          <a href="#signup">Sign Up</a>
+      <header class="header">
+        <div class="header-content">
+          <h1>🎵 Music Mood Classifier</h1>
+          <p class="subtitle">Analyze your audio files with local AI-powered mood detection</p>
         </div>
-      </div>
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          <span id="statusText">Ready</span>
+        </div>
+      </header>
 
-      <div id="message" class="message"></div>
+      <main class="main-content">
+        <!-- Upload Section -->
+        <section class="upload-section">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <h2>Upload Audio File</h2>
+            <p>Drag and drop your MP3 or WAV file here, or click to browse</p>
+            <input
+              type="file"
+              id="audioInput"
+              accept="audio/*"
+              style="display: none"
+            />
+            <button class="btn btn-primary" id="browseBtn">Browse Files</button>
+          </div>
+          <div id="fileName" class="file-info"></div>
+        </section>
+
+        <!-- Playback Section -->
+        <section class="playback-section" id="playbackSection" style="display: none">
+          <h2>Audio Preview</h2>
+          <div class="audio-controls">
+            <audio id="audioPlayer" controls></audio>
+          </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visualization-section">
+          <div class="viz-container">
+            <!-- Canvas for waveform visualization -->
+            <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+
+            <!-- 3D Particle visualization -->
+            <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+            <!-- Mood indicator circle -->
+            <div class="mood-indicator">
+              <svg id="moodCircle" viewBox="0 0 200 200" class="mood-svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="2" />
+                <circle
+                  id="moodArc"
+                  cx="100"
+                  cy="100"
+                  r="90"
+                  fill="none"
+                  stroke="#00d4ff"
+                  stroke-width="8"
+                  stroke-dasharray="565"
+                  stroke-linecap="round"
+                  transform="rotate(-90 100 100)"
+                />
+                <text
+                  id="moodText"
+                  x="100"
+                  y="110"
+                  text-anchor="middle"
+                  font-size="24"
+                  font-weight="bold"
+                  fill="#333"
+                >
+                  --
+                </text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics Panel -->
+        <section class="statistics-panel" id="statsPanel" style="display: none">
+          <h2>Mood Analysis Results</h2>
+          <div class="stats-grid">
+            <div class="mood-stat happy">
+              <div class="mood-label">😊 Happy</div>
+              <div class="mood-bar">
+                <div class="mood-fill" id="happyFill" style="width: 0%"></div>
+              </div>
+              <div class="mood-percentage" id="happyPercent">0%</div>
+            </div>
+
+            <div class="mood-stat sad">
+              <div class="mood-label">😢 Sad</div>
+              <div class="mood-bar">
+                <div class="mood-fill" id="sadFill" style="width: 0%"></div>
+              </div>
+              <div class="mood-percentage" id="sadPercent">0%</div>
+            </div>
+
+            <div class="mood-stat calm">
+              <div class="mood-label">😌 Calm</div>
+              <div class="mood-bar">
+                <div class="mood-fill" id="calmFill" style="width: 0%"></div>
+              </div>
+              <div class="mood-percentage" id="calmPercent">0%</div>
+            </div>
+
+            <div class="mood-stat energetic">
+              <div class="mood-label">⚡ Energetic</div>
+              <div class="mood-bar">
+                <div class="mood-fill" id="energeticFill" style="width: 0%"></div>
+              </div>
+              <div class="mood-percentage" id="energeticPercent">0%</div>
+            </div>
+          </div>
+
+          <div class="analysis-info">
+            <div class="info-item">
+              <span class="info-label">Dominant Mood:</span>
+              <span class="info-value" id="dominantMood">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Analysis Time:</span>
+              <span class="info-value" id="analysisTime">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Confidence:</span>
+              <span class="info-value" id="confidence">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section" id="historySection" style="display: none">
+          <h2>Analysis History</h2>
+          <div class="history-list" id="historyList"></div>
+          <button class="btn btn-secondary" id="clearHistoryBtn">Clear History</button>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+          <button class="btn btn-success" id="analyzeBtn" style="display: none">
+            🔍 Analyze Audio
+          </button>
+          <button class="btn btn-secondary" id="resetBtn">Reset</button>
+          <button class="btn btn-info" id="historyToggleBtn">📊 View History</button>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          🔐 All analysis is performed locally on your device. No data is sent to external servers.
+        </p>
+        <p>Supported formats: MP3, WAV • Max file size: 50MB</p>
+      </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Analyzing your audio...</p>
+      </div>
     </div>
 
     <script src="script.js"></script>
