@@ -13,6 +13,7 @@
     "rootDir": "./",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
     "types": ["bun-types"]
   },
   "include": ["**/*.ts"],

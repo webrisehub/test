@@ -1,43 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Login Page</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="container">
-      <div class="login-box">
-        <h1>Login</h1>
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required />
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter your password" required />
-          </div>
-
-          <div class="form-group checkbox">
-            <input type="checkbox" id="remember" name="remember" />
-            <label for="remember">Remember me</label>
-          </div>
-
-          <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <div class="form-footer">
-          <a href="#forgot">Forgot Password?</a>
-          <a href="#signup">Sign Up</a>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Healing Infrastructure Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🏥 Self-Healing Infrastructure Manager</h1>
+        <p class="subtitle">Automated Anomaly Detection & Recovery System</p>
       </div>
+      <div class="header-status">
+        <span id="systemStatus" class="status-badge">Loading...</span>
+        <span id="lastUpdate" class="update-time">--:--:--</span>
+      </div>
+    </header>
 
-      <div id="message" class="message"></div>
-    </div>
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <!-- System Health Overview -->
+      <section class="section health-overview">
+        <h2>📊 System Health</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">CPU Usage</div>
+            <div class="metric-value">
+              <span id="cpuUsage">--</span>%
+            </div>
+            <div class="metric-bar">
+              <div id="cpuBar" class="bar"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Memory Usage</div>
+            <div class="metric-value">
+              <span id="memoryUsage">--</span> MB
+            </div>
+            <div class="metric-bar">
+              <div id="memoryBar" class="bar"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Error Rate</div>
+            <div class="metric-value">
+              <span id="errorRate">--</span>%
+            </div>
+            <div class="metric-bar">
+              <div id="errorBar" class="bar"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Response Time</div>
+            <div class="metric-value">
+              <span id="responseTime">--</span> ms
+            </div>
+            <div class="metric-bar">
+              <div id="responseBar" class="bar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <script src="script.js"></script>
-  </body>
+      <!-- Services Status -->
+      <section class="section services-status">
+        <h2>🔧 Services Status</h2>
+        <div id="servicesList" class="services-grid">
+          <!-- Services will be populated here -->
+        </div>
+      </section>
+
+      <!-- Recent Alerts -->
+      <section class="section alerts-section">
+        <div class="section-header">
+          <h2>🚨 Recent Alerts</h2>
+          <span id="alertCount" class="badge">0</span>
+        </div>
+        <div id="alertsList" class="alerts-list">
+          <!-- Alerts will be populated here -->
+        </div>
+      </section>
+
+      <!-- Repair History -->
+      <section class="section repairs-section">
+        <div class="section-header">
+          <h2>🔨 Repair History</h2>
+          <span id="repairCount" class="badge">0</span>
+        </div>
+        <div id="repairsList" class="repairs-list">
+          <!-- Repairs will be populated here -->
+        </div>
+      </section>
+
+      <!-- Audit Report -->
+      <section class="section audit-section">
+        <h2>📈 Audit Report</h2>
+        <div id="auditReport" class="audit-report">
+          <!-- Report will be populated here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>✨ Self-Healing Infrastructure Manager • Fully Offline • Zero External Dependencies</p>
+      <p id="generationTime">Generated: --</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>

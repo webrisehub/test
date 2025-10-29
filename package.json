@@ -1,7 +1,7 @@
 {
-  "name": "responsive-login-page",
+  "name": "self-healing-infrastructure-manager",
   "version": "1.0.0",
-  "description": "A responsive login page with Node.js backend",
+  "description": "Self-Healing Cloud Infrastructure Manager with automated anomaly detection and recovery",
   "type": "module",
   "main": "server.ts",
   "scripts": {
